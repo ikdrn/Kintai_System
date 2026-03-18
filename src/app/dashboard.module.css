@@ -1,0 +1,411 @@
+/* ダッシュボード（メイン画面）スタイル
+   情報優先順位：今日の出退勤状況 → 今月の残業 → アラート → 申請状況
+*/
+
+.layout {
+  padding-top: 0;
+}
+
+.pageHeader {
+  padding: var(--space-4) var(--space-3) 0;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.greeting {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-bottom: 2px;
+}
+
+.pageTitle {
+  font-size: var(--font-3xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dateLabel {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+/* ========================================
+   メインコンテンツグリッド
+   ======================================== */
+.content {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-rows: auto;
+  gap: var(--space-3);
+  grid-template-areas:
+    "today    today"
+    "stats    alerts"
+    "history  alerts";
+}
+
+/* ========================================
+   今日の勤怠カード（主役）
+   ======================================== */
+.todayCard {
+  grid-area: today;
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.todayStatus {
+  flex: 1;
+}
+
+.todayStatusLabel {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-1);
+  display: block;
+}
+
+.todayTime {
+  font-size: var(--font-4xl);
+  font-weight: 700;
+  color: var(--color-brand-700);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.todaySubtime {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+.todayDivider {
+  width: 1px;
+  height: 64px;
+  background: var(--color-border-light);
+  flex-shrink: 0;
+}
+
+.todayActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.clockInButton {
+  padding: 11px 28px;
+  font-size: var(--font-base);
+  font-weight: 600;
+  background-color: var(--color-success);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s;
+  white-space: nowrap;
+}
+
+.clockInButton:hover:not(:disabled) {
+  background-color: var(--color-success-text);
+}
+
+.clockOutButton {
+  padding: 11px 28px;
+  font-size: var(--font-base);
+  font-weight: 600;
+  background-color: var(--color-brand-700);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s;
+  white-space: nowrap;
+}
+
+.clockOutButton:hover:not(:disabled) {
+  background-color: var(--color-brand-900);
+}
+
+.clockInButton:disabled,
+.clockOutButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.completedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-success-text);
+  background: var(--color-success-light);
+  border-radius: var(--radius-md);
+}
+
+/* ========================================
+   統計カード群
+   ======================================== */
+.statsGrid {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.statCard {
+  background: white;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.statLabel {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.statValue {
+  font-size: var(--font-3xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.statValueNormal {
+  color: var(--color-text-primary);
+}
+
+.statValueWarning {
+  color: var(--color-warning);
+}
+
+.statValueDanger {
+  color: var(--color-danger);
+}
+
+.statUnit {
+  font-size: var(--font-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-left: 4px;
+}
+
+.statNote {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ========================================
+   アラートパネル（右サイドバー）
+   ======================================== */
+.alertsPanel {
+  grid-area: alerts;
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  align-self: start;
+}
+
+.alertsPanelHeader {
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.alertsPanelTitle {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.alertItem {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: var(--font-sm);
+  line-height: 1.6;
+}
+
+.alertItemCritical {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger-text);
+  border-left: 3px solid var(--color-danger);
+}
+
+.alertItemWarning {
+  background-color: var(--color-warning-light);
+  color: var(--color-warning-text);
+  border-left: 3px solid var(--color-warning);
+}
+
+.alertItemInfo {
+  color: var(--color-text-secondary);
+}
+
+.noAlerts {
+  padding: var(--space-4) var(--space-3);
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ========================================
+   直近の勤怠履歴
+   ======================================== */
+.historySection {
+  grid-area: history;
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sectionHeader {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionTitle {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.sectionLink {
+  font-size: var(--font-sm);
+  color: var(--color-action);
+}
+
+.historyTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.historyTable th {
+  padding: 10px var(--space-4);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-align: left;
+  background: var(--color-surface-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.historyTable td {
+  padding: 12px var(--space-4);
+  font-size: var(--font-sm);
+  color: var(--color-text-primary);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.historyTable tr:hover td {
+  background-color: var(--color-surface-2);
+}
+
+.overtimeBadge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+.overtimeNormal {
+  background: var(--color-surface-3);
+  color: var(--color-text-secondary);
+}
+
+.overtimeWarning {
+  background: var(--color-warning-light);
+  color: var(--color-warning-text);
+}
+
+.overtimeDanger {
+  background: var(--color-danger-light);
+  color: var(--color-danger-text);
+}
+
+/* レスポンシブ */
+@media (max-width: 1023px) {
+  .content {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "today"
+      "stats"
+      "alerts"
+      "history";
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .pageHeader {
+    padding: var(--space-3) var(--space-2) 0;
+  }
+
+  .content {
+    padding: var(--space-3) var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .pageTitle {
+    font-size: var(--font-2xl);
+  }
+
+  .todayCard {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-3);
+  }
+
+  .todayDivider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .todayTime {
+    font-size: var(--font-3xl);
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .historyTable th:nth-child(3),
+  .historyTable td:nth-child(3) {
+    display: none;
+  }
+}

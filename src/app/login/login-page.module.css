@@ -1,0 +1,156 @@
+/* ログイン画面スタイル
+   主役：ログインフォーム（画面中央に配置）
+   補助：システム名・会社名
+*/
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-2);
+  padding: var(--space-3);
+}
+
+/* システムブランドエリア */
+.brand {
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+
+.brandIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  background-color: var(--color-brand-700);
+  border-radius: var(--radius-lg);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: var(--space-2);
+}
+
+.brandTitle {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  display: block;
+}
+
+.brandSubtitle {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  display: block;
+  margin-top: 4px;
+}
+
+/* ログインカード */
+.card {
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border-light);
+  padding: var(--space-5) var(--space-6);
+  width: 100%;
+  max-width: 420px;
+}
+
+.cardTitle {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-4);
+}
+
+/* フォーム要素 */
+.formGroup {
+  margin-bottom: var(--space-3);
+}
+
+.label {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: var(--font-base);
+  color: var(--color-text-primary);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 3px var(--color-action-light);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* エラーメッセージ */
+.error {
+  padding: 12px var(--space-3);
+  background-color: var(--color-danger-light);
+  color: var(--color-danger-text);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  margin-bottom: var(--space-3);
+  border-left: 3px solid var(--color-danger);
+}
+
+/* ログインボタン */
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px var(--space-4);
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: white;
+  background-color: var(--color-brand-700);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s;
+  margin-top: var(--space-2);
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: var(--color-brand-900);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* フッターノート */
+.note {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: var(--space-4);
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-4) var(--space-3);
+  }
+}

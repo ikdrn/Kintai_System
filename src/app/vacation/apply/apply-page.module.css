@@ -1,0 +1,326 @@
+/* 休暇申請画面スタイル
+   主役：申請フォーム（休暇種別・期間・理由）
+   補助：AI法令チェック・申請履歴
+*/
+
+.layout {
+  min-height: calc(100vh - var(--nav-height));
+  background: var(--color-surface-2);
+}
+
+.pageHeader {
+  padding: var(--space-4) var(--space-3) 0;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.pageTitle {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.content {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+/* ========================================
+   申請フォームカード
+   ======================================== */
+.formCard {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.formHeader {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.formTitle {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.formBody {
+  padding: var(--space-4);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroupFull {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.input,
+.select,
+.textarea {
+  padding: 10px 14px;
+  font-size: var(--font-base);
+  color: var(--color-text-primary);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234A5568' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 3px var(--color-action-light);
+}
+
+/* 申請日数プレビュー */
+.daysPreview {
+  padding: var(--space-3);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.daysPreviewLabel {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+}
+
+.daysPreviewValue {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--color-brand-700);
+}
+
+/* 成功・エラーメッセージ */
+.successMsg {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-success-light);
+  color: var(--color-success-text);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  margin-bottom: var(--space-3);
+  border-left: 3px solid var(--color-success);
+}
+
+.errorMsg {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-danger-light);
+  color: var(--color-danger-text);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  margin-bottom: var(--space-3);
+  border-left: 3px solid var(--color-danger);
+}
+
+/* 提出ボタン */
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: white;
+  background: var(--color-brand-700);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--color-brand-900);
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 申請履歴 */
+.historyCard {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.historyHeader {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.historyTitle {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.historyItem {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.historyItemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.historyType {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.statusBadge {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.statusPending {
+  background: var(--color-status-pending-bg);
+  color: var(--color-status-pending);
+}
+
+.statusApproved {
+  background: var(--color-status-approved-bg);
+  color: var(--color-status-approved);
+}
+
+.statusRejected {
+  background: var(--color-status-rejected-bg);
+  color: var(--color-status-rejected);
+}
+
+.historyDateRange {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+}
+
+/* 右カラム */
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 有給残日数バナー */
+.balanceBanner {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+.balanceTitle {
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.balanceValue {
+  font-size: var(--font-4xl);
+  font-weight: 700;
+  color: var(--color-brand-700);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.balanceUnit {
+  font-size: var(--font-lg);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-left: 4px;
+}
+
+.balanceNote {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .pageHeader,
+  .content {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formGroupFull {
+    grid-column: 1;
+  }
+}

@@ -1,0 +1,306 @@
+/* 勤怠入力画面スタイル
+   主役：打刻フォーム
+   補助：AI診断結果・月次履歴
+*/
+
+.layout {
+  min-height: calc(100vh - var(--nav-height));
+  background: var(--color-surface-2);
+}
+
+.pageHeader {
+  padding: var(--space-4) var(--space-3) 0;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.pageTitle {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+.pageSubtitle {
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.content {
+  padding: var(--space-4) var(--space-3);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+/* ========================================
+   入力フォームカード
+   ======================================== */
+.formCard {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.formHeader {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.formTitle {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.formBody {
+  padding: var(--space-4);
+}
+
+/* 日付選択 */
+.dateNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  padding: 10px var(--space-3);
+}
+
+.dateNavBtn {
+  padding: 4px 12px;
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.dateNavBtn:hover {
+  background: var(--color-surface-3);
+}
+
+.currentDate {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* フォームグリッド */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formGroupFull {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.input {
+  padding: 10px 14px;
+  font-size: var(--font-base);
+  color: var(--color-text-primary);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-action);
+  box-shadow: 0 0 0 3px var(--color-action-light);
+}
+
+.inputNote {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+}
+
+/* 実働時間プレビュー */
+.workTimePreview {
+  padding: var(--space-3);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  display: flex;
+  gap: var(--space-4);
+}
+
+.previewItem {
+  flex: 1;
+}
+
+.previewLabel {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.previewValue {
+  font-size: var(--font-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.previewValueDanger {
+  color: var(--color-danger);
+}
+
+/* 送信ボタン */
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: white;
+  background: var(--color-brand-700);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--color-brand-900);
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 成功・エラーメッセージ */
+.successMsg {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-success-light);
+  color: var(--color-success-text);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  margin-bottom: var(--space-3);
+  border-left: 3px solid var(--color-success);
+}
+
+.errorMsg {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-danger-light);
+  color: var(--color-danger-text);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  margin-bottom: var(--space-3);
+  border-left: 3px solid var(--color-danger);
+}
+
+/* 右カラム */
+.sideColumn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 月次履歴 */
+.historyCard {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.historyHeader {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.historyTitle {
+  font-size: var(--font-base);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.historyList {
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+  font-size: var(--font-sm);
+}
+
+.historyDate {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.historyTimes {
+  color: var(--color-text-muted);
+  font-size: var(--font-xs);
+}
+
+.historyOvertime {
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .pageHeader,
+  .content {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formGroupFull {
+    grid-column: 1;
+  }
+
+  .workTimePreview {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+}

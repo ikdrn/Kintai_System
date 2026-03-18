@@ -1,0 +1,160 @@
+/* 法令違反アラートモーダル */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  animation: overlayIn 0.2s ease;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: white;
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 540px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from { transform: translateY(-16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* モーダルヘッダー（重要度で色が変わる） */
+.header {
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.headerCritical {
+  background-color: var(--color-danger);
+}
+
+.headerWarning {
+  background-color: var(--color-warning);
+}
+
+.headerInfo {
+  background-color: var(--color-brand-700);
+}
+
+.headerIcon {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.headerContent {
+  flex: 1;
+}
+
+.headerTitle {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2px;
+}
+
+.headerSubtitle {
+  font-size: var(--font-sm);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* モーダルボディ */
+.body {
+  padding: var(--space-4);
+}
+
+.alertList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.alertItem {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  line-height: 1.6;
+}
+
+.alertItemCritical {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger-text);
+  border-left: 3px solid var(--color-danger);
+}
+
+.alertItemWarning {
+  background-color: var(--color-warning-light);
+  color: var(--color-warning-text);
+  border-left: 3px solid var(--color-warning);
+}
+
+.lawNote {
+  font-size: var(--font-xs);
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  line-height: 1.6;
+}
+
+/* フッター */
+.footer {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.closeButton {
+  padding: 9px 24px;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  background-color: var(--color-brand-700);
+  color: white;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.15s;
+}
+
+.closeButton:hover {
+  background-color: var(--color-brand-900);
+}
+
+@media (max-width: 767px) {
+  .modal {
+    max-width: 100%;
+  }
+
+  .header {
+    padding: var(--space-3);
+  }
+
+  .body {
+    padding: var(--space-3);
+  }
+
+  .footer {
+    padding: var(--space-2) var(--space-3);
+  }
+}
